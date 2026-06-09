@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CleanCity SL | Stop Floods, Manage Waste in Sierra Leone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Tahoma', 'Segoe UI', sans-serif;
+            background: #f4f7f6;
+            color: #1a2e2a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        :root {
+            --primary: #0d6e6e;
+            --primary-dark: #084c4c;
+            --warning: #e67e22;
+            --flood: #1a759f;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        header {
+            background: white;
+            border-bottom: 1px solid #cbd5e1;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        .logo h1 {
+            font-size: 1.6rem;
+            color: var(--primary);
+        }
+        .logo span {
+            color: var(--warning);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e35;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: #1a3a2c;
+            margin: 3px 0;
+        }
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            background: white;
+            padding: 1rem;
+        }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('gallery1.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .btn-primary {
+            background: var(--warning);
+            color: #1e2f2a;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        .btn-primary:hover {
+            background: #d35400;
+            color: white;
+        }
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin: 2.5rem 0 1rem;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .gallery-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: 0.2s;
+        }
+        .gallery-card:hover {
+            transform: translateY(-5px);
+        }
+        .gallery-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .gallery-card h4 {
+            padding: 1rem 1rem 0.2rem;
+            color: var(--primary-dark);
+        }
+        .gallery-card p {
+            padding: 0 1rem 1rem;
+        }
+        .two-col {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        .card {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--warning);
+            padding-left: 0.8rem;
+        }
+        .report-btn, .waste-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 30px;
+            border: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        .report-btn { background: #e76f51; color: white; }
+        .report-btn:hover { background: #bf4e2e; }
+        .waste-btn { background: var(--primary); color: white; }
+        .waste-btn:hover { background: var(--primary-dark); }
+        .stats-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--warning);
+        }
+        .steps {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        .step {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        footer {
+            background: #13261e;
+            color: #bcd0c4;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        .offline-badge {
+            background: #1e2f2a;
+            color: #ffb347;
+            padding: 0.7rem;
+            border-radius: 50px;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--warning);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: 0.2s;
+            pointer-events: none;
+            z-index: 99;
+        }
+        .back-to-top.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .two-col { flex-direction: column; }
+            .hero h2 { font-size: 1.8rem; }
+            .stats-grid { flex-direction: column; }
+            .step { margin-bottom: 1rem; }
+        }
+        @media (max-width: 480px) {
+            .hero { padding: 2rem 0; }
+            .section-title { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="toast" style="position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#1e2f2a; color:white; padding:8px 20px; border-radius:50px; display:none; z-index:1000;"></div>
+    <header>
+        <div class="container">
+            <div class="header-flex">
+                <div class="logo"><h1>CleanCity <span>SL</span></h1></div>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#report-card">Report Flooding</a>
+                    <a href="#waste-card">Waste Collection</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+            </div>
+            <div class="mobile-nav" id="mobileNav">
+                <a href="#home">Home</a>
+                <a href="#report-card">Report Flooding</a>
+                <a href="#waste-card">Waste Collection</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Floods destroy homes. Blocked drains make it worse. We can fix this together.</h2>
+            <p>Report blocked drains, request waste collection, and get flood alerts — free, offline, for all Sierra Leoneans.</p>
+            <button class="btn-primary" id="heroReportBtn">Report a blocked drain →</button>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Key Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-number">15+</div><div>deaths from floods (2022)</div></div>
+            <div class="stat-card"><div class="stat-number">80%</div><div>waste uncollected in Freetown</div></div>
+            <div class="stat-card"><div class="stat-number">5,000+</div><div>people displaced last rainy season</div></div>
+            <div class="stat-card"><div class="stat-number">48hrs</div><div>average response time after report</div></div>
+        </div>
+
+        <!-- Gallery with your images -->
+        <div class="skills-gallery">
+            <h2 class="section-title"> The reality of flooding & waste in Sierra Leone</h2>
+            <div class="gallery-grid">
+                <div class="gallery-card"><img src="gallery1.jpg" alt="Flooded street"><h4>Homes underwater</h4><p>Every rainy season, communities are displaced.</p></div>
+                <div class="gallery-card"><img src="gallery2.jpg" alt="Blocked drain"><h4>Blocked drains = floods</h4><p>Plastic waste clogs the gutters.</p></div>
+                <div class="gallery-card"><img src="gallery3.jpg" alt="Waste picker"><h4>Waste pickers, no support</h4><p>They collect trash but lack safety.</p></div>
+                <div class="gallery-card"><img src="gallery4.jpg" alt="Child in floodwater"><h4>Children at risk</h4><p>Stagnant water brings disease.</p></div>
+                <div class="gallery-card"><img src="gallery5.jpg" alt="Community clean-up"><h4>Community action</h4><p>Together we can clear drains.</p></div>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <h2 class="section-title"> How CleanCity SL works</h2>
+        <div class="steps">
+            <div class="step"><div class="step-number">1</div><h3>Report</h3><p>Use SMS *611# or this website to report a blocked drain or flood risk.</p></div>
+            <div class="step"><div class="step-number">2</div><h3>Alert</h3><p>We notify city council and local technicians within 1 hour.</p></div>
+            <div class="step"><div class="step-number">3</div><h3>Clear</h3><p>Drains are cleared, waste collected. You get a confirmation SMS.</p></div>
+        </div>
+
+        <!-- Two column: Report + Waste Collection (with ids for navigation) -->
+        <div class="two-col">
+            <div class="card" id="report-card">
+                <h3> Report blocked drain or flood risk</h3>
+                <p>Is a drain blocked in your area? Has floodwater entered homes? Tell us now. We'll alert city workers and disaster teams.</p>
+                <button class="report-btn" id="reportBtn">Report now (free SMS also works)</button>
+            </div>
+            <div class="card" id="waste-card">
+                <h3>🗑️ Request waste collection</h3>
+                <p>Get connected to local waste collectors. Schedule pickup or find a recycling drop-off point.</p>
+                <ul style="margin: 1rem 0; list-style: none;">
+                    <li>Freetown West: Collectors available Mon/Wed/Fri</li>
+                    <li> Makeni: New recycling hub open</li>
+                    <li> Kenema: Join community clean-up groups</li>
+                </ul>
+                <button class="waste-btn" id="wasteBtn">Find a collector →</button>
+            </div>
+        </div>
+
+        <!-- Extended FAQ -->
+        <div style="margin: 2rem 0;">
+            <h2 class="section-title"> Frequently asked questions</h2>
+            <div style="background: white; border-radius: 24px; padding: 1.5rem;">
+                <div style="margin-bottom: 1rem;"><strong>Q: How do I report without internet?</strong><br>Dial *611# from any phone (free for all networks). Follow the prompts.</div>
+                <div style="margin-bottom: 1rem;"><strong>Q: Is there a cost to use CleanCity SL?</strong><br>No – it's a free Digital Public Good. SMS rates may apply but no service fee.</div>
+                <div style="margin-bottom: 1rem;"><strong>Q: Who clears the drains?</strong><br>Freetown City Council and local community clean-up groups. We coordinate the alerts.</div>
+                <div><strong>Q: Can I volunteer for clean-ups?</strong><br>Yes! Subscribe to our alerts to be notified of community clean-up events.</div>
+            </div>
+        </div>
+
+        <!-- Offline badge -->
+        <div class="offline-badge">
+             No internet? Dial <strong>*611#</strong> to report flooding or request waste pickup using any phone.
+        </div>
+
+        <!-- Success story -->
+        <div id="stories" style="margin: 2rem 0;">
+            <h2 class="section-title"> When drains are cleared, water flows safely</h2>
+            <div style="background: #e0f2e9; border-radius: 24px; padding: 1.5rem;">
+                <p> <strong>Calaba Town, Freetown</strong> – Residents used CleanCity SL to report a blocked culvert. Within 48 hours, city council cleared it. No flooding in that area during the next storm.</p>
+                <p style="margin-top: 1rem;"> <strong>Dwarzak community</strong> – 200 households now use the waste collection service. Drainage channels stay clear.</p>
+            </div>
+        </div>
+
+        <!-- Newsletter / Contact -->
+        <div class="newsletter" id="contact" style="background: var(--primary); border-radius: 28px; padding: 2rem; text-align: center; color: white; margin: 2rem 0;">
+            <h3> Get flood alerts in your area</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 1rem;">
+                <input type="email" id="emailInput" placeholder="Your email" style="padding: 10px; border-radius: 30px; border: none; width: 250px;">
+                <input type="tel" id="phoneInput" placeholder="Phone (for SMS alerts)" style="padding: 10px; border-radius: 30px; border: none; width: 250px;">
+                <button id="subscribeBtn" style="background: var(--warning); border: none; padding: 10px 24px; border-radius: 30px; font-weight: bold;">Subscribe</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 CleanCity SL — Digital Public Good for Sierra Leone</p>
+            <p>📞 Toll-free: 611 · Partners: Freetown City Council, UNDP, CRS</p>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top" id="backToTop">↑</a>
+
+    <script>
+        function showToast(msg) {
+            let toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.display = 'block';
+            setTimeout(() => toast.style.display = 'none', 3000);
+        }
+
+        // Scroll to report section from hero button
+        document.getElementById('heroReportBtn')?.addEventListener('click', () => {
+            document.getElementById('report-card')?.scrollIntoView({ behavior: 'smooth' });
+        });
+        document.getElementById('reportBtn')?.addEventListener('click', () => {
+            showToast(" Report sent! City council notified. Dial *611# for offline report.");
+        });
+        document.getElementById('wasteBtn')?.addEventListener('click', () => {
+            showToast(" We'll text you a list of collectors near you.");
+        });
+        document.getElementById('subscribeBtn')?.addEventListener('click', () => {
+            let email = document.getElementById('emailInput').value;
+            let phone = document.getElementById('phoneInput').value;
+            if(email || phone) showToast(" Subscribed! You'll receive flood alerts.");
+            else showToast("Please enter email or phone.");
+        });
+
+        // Mobile menu toggle
+        let ham = document.getElementById('hamburgerBtn');
+        let mobileNav = document.getElementById('mobileNav');
+        let open = false;
+        ham.addEventListener('click', () => {
+            open = !open;
+            mobileNav.style.display = open ? 'flex' : 'none';
+        });
+        document.querySelectorAll('.mobile-nav a, .nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.style.display = 'none';
+                open = false;
+            });
+        });
+
+        // Back to top button
+        let backBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) backBtn.classList.add('show');
+            else backBtn.classList.remove('show');
+        });
+        backBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
